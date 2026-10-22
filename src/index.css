@@ -1,0 +1,409 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==================== CSS VARIABLES (theme-able) ==================== */
+:root {
+  --theme-primary: 168, 85, 247;
+  --theme-secondary: 236, 72, 153;
+  --theme-glow-1: 168, 85, 247;
+  --theme-glow-2: 236, 72, 153;
+  --theme-glow-3: 59, 130, 246;
+  --theme-bg: radial-gradient(ellipse at top, #1c0e50 0%, #0a0420 40%, #060118 100%);
+}
+
+/* ==================== BASE ==================== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Outfit', system-ui, sans-serif;
+  background: var(--theme-bg);
+  color: #f0e8ff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==================== FOCUS STYLES ==================== */
+*:focus-visible {
+  outline: 2px solid rgba(var(--theme-primary), 0.8);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+button:focus-visible {
+  outline-offset: 3px;
+}
+
+/* ==================== SCROLLBAR ==================== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0420;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #a855f7, #ec4899);
+  border-radius: 999px;
+}
+
+/* ==================== GLASS CARD ==================== */
+.glass {
+  background: rgba(20, 10, 50, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.5rem;
+}
+
+.glass-hover {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+}
+.glass-hover:hover {
+  transform: translateY(-8px);
+  border-color: rgba(var(--theme-primary), 0.4);
+  box-shadow: 0 16px 48px rgba(var(--theme-primary), 0.22),
+              0 0 30px rgba(var(--theme-secondary), 0.12);
+}
+
+/* ==================== GRADIENT TEXT ==================== */
+.text-gradient {
+  background: linear-gradient(135deg,
+    rgba(var(--theme-primary), 1) 0%,
+    rgba(var(--theme-secondary), 1) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-animated {
+  background: linear-gradient(135deg,
+    rgba(var(--theme-primary), 1) 0%,
+    rgba(var(--theme-secondary), 1) 50%,
+    rgba(var(--theme-glow-3), 1) 100%,
+    rgba(var(--theme-primary), 1) 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 6s ease infinite;
+}
+
+/* ==================== GLOW EFFECTS ==================== */
+.glow-primary {
+  box-shadow: 0 0 30px rgba(var(--theme-primary), 0.5),
+              0 0 60px rgba(var(--theme-primary), 0.2);
+}
+
+.glow-secondary {
+  box-shadow: 0 0 30px rgba(var(--theme-secondary), 0.5),
+              0 0 60px rgba(var(--theme-secondary), 0.2);
+}
+
+/* ==================== BUTTON STYLES ==================== */
+.btn-cosmic {
+  background: linear-gradient(135deg,
+    rgba(var(--theme-primary), 0.9) 0%,
+    rgba(var(--theme-secondary), 0.9) 100%);
+  color: white;
+  font-weight: 600;
+  border-radius: 9999px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+.btn-cosmic::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 30%, rgba(255,255,255,0.15) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+.btn-cosmic:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 30px rgba(var(--theme-primary), 0.4);
+}
+.btn-cosmic:hover::before {
+  transform: translateX(100%);
+}
+.btn-cosmic:active {
+  transform: translateY(0) scale(1);
+}
+
+.btn-glass {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e0d0ff;
+  font-weight: 500;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(var(--theme-primary), 0.4);
+  box-shadow: 0 4px 20px rgba(var(--theme-primary), 0.2);
+}
+
+/* ==================== STAR FIELD ==================== */
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.star-bg {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* ==================== NEBULA ==================== */
+.nebula-layer {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* ==================== FLOATING PARTICLE ==================== */
+.cosmic-particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ==================== SHOOTING STAR ==================== */
+.shooting-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 6px white;
+  animation: shoot 4s linear infinite;
+}
+
+@keyframes shoot {
+  0% {
+    transform: translate(0, 0) rotate(-45deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-300px, 300px) rotate(-45deg);
+    opacity: 0;
+  }
+}
+
+.shooting-star::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(to left, white, transparent);
+  transform: translateX(-80px);
+}
+
+/* ==================== MODAL ==================== */
+.modal-backdrop {
+  background: rgba(6, 1, 24, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.modal-card {
+  background: rgba(18, 8, 56, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 2rem;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5),
+              0 0 60px rgba(var(--theme-primary), 0.1);
+}
+
+/* ==================== MOOD EMOJI PULSE ==================== */
+.mood-emoji {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              border-color 0.3s ease,
+              background 0.3s ease,
+              box-shadow 0.3s ease;
+}
+.mood-emoji:hover {
+  transform: scale(1.12) translateY(-2px);
+}
+.mood-emoji.selected {
+  transform: scale(1.2);
+}
+
+/* ==================== FORTUNE CARD ==================== */
+.fortune-card {
+  background: linear-gradient(135deg,
+    rgba(var(--theme-primary), 0.15) 0%,
+    rgba(var(--theme-secondary), 0.15) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.5rem;
+  backdrop-filter: blur(20px);
+}
+
+/* ==================== THEME COLOR SWATCH ==================== */
+.theme-swatch {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+  cursor: pointer;
+}
+.theme-swatch:hover {
+  transform: scale(1.08);
+}
+.theme-swatch.active {
+  box-shadow: 0 0 0 3px white, 0 0 0 6px rgba(var(--theme-primary), 0.8);
+  transform: scale(1.1);
+}
+
+/* ==================== PROGRESS BAR ==================== */
+.progress-track {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  background: linear-gradient(90deg,
+    rgba(var(--theme-primary), 0.9),
+    rgba(var(--theme-secondary), 0.9));
+  border-radius: 999px;
+  transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ==================== QUOTE CARD ==================== */
+.quote-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.quote-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(var(--theme-primary), 0.3);
+}
+
+/* ==================== CARD ACCENT ==================== */
+.card-accent-glow {
+  position: relative;
+  overflow: hidden;
+}
+.card-accent-glow::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  border-radius: 1.5rem 1.5rem 0 0;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.card-accent-glow:hover::after {
+  opacity: 1;
+}
+
+/* ==================== ASTRONAUT CAT ==================== */
+.cat-float {
+  animation: catFloat 6s ease-in-out infinite;
+}
+
+@keyframes catFloat {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-20px) rotate(3deg); }
+}
+
+/* ==================== EASTER EGG ==================== */
+.easter-egg-logo {
+  animation: rainbowLogo 2s linear infinite;
+}
+
+@keyframes rainbowLogo {
+  0% { filter: hue-rotate(0deg) drop-shadow(0 0 20px rgba(255,255,255,0.5)); }
+  25% { filter: hue-rotate(90deg) drop-shadow(0 0 25px rgba(255,100,200,0.6)); }
+  50% { filter: hue-rotate(180deg) drop-shadow(0 0 30px rgba(100,200,255,0.6)); }
+  75% { filter: hue-rotate(270deg) drop-shadow(0 0 25px rgba(100,255,150,0.6)); }
+  100% { filter: hue-rotate(360deg) drop-shadow(0 0 20px rgba(255,255,255,0.5)); }
+}
+
+.confetti-particle {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* ==================== CRYSTAL BALL SHIMMER ==================== */
+.crystal-shimmer {
+  animation: crystalShimmer 3s ease-in-out infinite;
+}
+
+@keyframes crystalShimmer {
+  0%, 100% { box-shadow: 0 0 40px rgba(168,85,247,0.3), inset 0 0 30px rgba(255,255,255,0.1); }
+  50% { box-shadow: 0 0 60px rgba(236,72,153,0.4), inset 0 0 40px rgba(255,255,255,0.15); }
+}
+
+/* ==================== GRADIENT SHIFT ==================== */
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ==================== STAR BURST ==================== */
+.star-burst {
+  position: absolute;
+  pointer-events: none;
+  animation: starBurst 0.6s ease-out forwards;
+}
+
+@keyframes starBurst {
+  0% { opacity: 1; transform: scale(0) rotate(0deg); }
+  100% { opacity: 0; transform: scale(2.5) rotate(180deg); }
+}
+
+/* ==================== UTILITY ==================== */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ==================== MEDIA QUERIES ==================== */
+@media (max-width: 640px) {
+  .glass {
+    border-radius: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
